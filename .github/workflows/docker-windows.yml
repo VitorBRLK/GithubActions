@@ -1,0 +1,23 @@
+name: Docker Build no Windows Local
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-local:
+    # IMPORTANTE: Muda de ubuntu-latest para self-hosted
+    runs-on: self-hosted 
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Build da Imagem Docker no Windows
+        shell: pwsh # Garante que use o PowerShell
+        run: |
+          docker build -t projeto-local:teste .
+          
+      - name: Listar imagens locais
+        shell: pwsh
+        run: docker images | select-string "projeto-local"
